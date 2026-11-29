@@ -1,0 +1,29 @@
+# Maven
+/target/
+
+# Local secrets/config
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# JVM diagnostics and local performance artifacts
+*.hprof
+hs_err_pid*
+*.jfr
+*.dump
+/logs/
+
+# Local build/cache output
+/.idea_modules/
