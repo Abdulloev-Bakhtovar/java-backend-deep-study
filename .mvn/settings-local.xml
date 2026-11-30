@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Локальные настройки Maven для этого учебного проекта.
+
+  Зачем: глобальный ~/.m2/settings.xml содержит mirror maven-public
+  (https://nexus.aisoms.ru/repository/maven-public/) с <mirrorOf>*</mirrorOf>,
+  который недоступен из этой среды. Этот файл НЕ содержит mirror, поэтому
+  Maven использует стандартный Maven Central.
+
+  Использование:
+    mvn -s .mvn/settings-local.xml -Preal-hibernate test
+
+  Глобальный ~/.m2/settings.xml не изменяется.
+-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0 https://maven.apache.org/xsd/settings-1.2.0.xsd">
+    <localRepository>${user.home}/.m2/repository</localRepository>
+</settings>

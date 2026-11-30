@@ -27,3 +27,4 @@ hs_err_pid*
 
 # Local build/cache output
 /.idea_modules/
+/.scratch/
