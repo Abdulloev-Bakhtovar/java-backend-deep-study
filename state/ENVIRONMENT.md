@@ -1,15 +1,28 @@
 # Окружение ученика
 
-Известно из предыдущей настройки:
-- ОС: Windows (ранее использовалась).
-- IDE: IntelliJ IDEA.
-- Ранее указывался JDK 17; это историческая информация, не текущая конфигурация проекта.
-- Целевой JDK проекта теперь Java 21 LTS.
-- База для практики: локальный PostgreSQL; ранее использовался URL `jdbc:postgresql://localhost:5433/db_lessons`.
+## Проверено агентом 2026-11-29 (Windows, bash)
 
-Проверить при первом локальном запуске/когда потребуется:
-- точный `java -version` (должен быть JDK 21);
-- `mvn -version` (Maven 3.9.9 или новее);
-- PostgreSQL server version и актуальность порта/имени БД.
+- ОС: Windows; IDE: IntelliJ IDEA.
+- `java -version` → **OpenJDK 21.0.2** (Oracle build), runtime `C:\master\openjdk\openjdk-21.0.2`. Baseline Java 21 подтверждён.
+- `mvn` **не в PATH**. Рабочий Maven 3.9.9 найден в wrapper-кэше:
+  `~/.m2/wrapper/dists/apache-maven-3.9.9-bin/d5e8846b/apache-maven-3.9.9/bin/mvn`
+  (`mvn -v` → Apache Maven 3.9.9, Java 21.0.2). Enforcer-требование `[3.9.9,)` выполняется.
+- Доступ на запись в рабочий каталог: **подтверждён** (создание/чтение/удаление временного файла).
 
-Не просить эти данные заранее, если текущий урок не требует запуска приложения. Не записывать пароль в Git. Локальные секреты — только в `.env` или переменных окружения, которые игнорируются Git.
+## Ограничение сети Maven — РЕШЕНО 2026-11-29
+
+- `~/.m2/settings.xml` содержит mirror `maven-public` → `https://nexus.aisoms.ru/repository/maven-public/` с `<mirrorOf>*</mirrorOf>`; этот Nexus **недоступен** (connect timeout).
+- Решение (согласовано с учеником): добавлен локальный `.mvn/settings-local.xml` **без mirror**, Maven Central используется напрямую. Глобальный `~/.m2/settings.xml` не изменён.
+- Команда запуска:
+  ```bash
+  mvn -s .mvn/settings-local.xml -Preal-hibernate <goal>
+  ```
+- Проверено: `dependency:resolve` успешно; `hibernate-core-7.4.17.Final.jar` и `jakarta.persistence-api-3.2.0` загружены в `~/.m2/repository`.
+- Maven не в PATH; полный путь: `~/.m2/wrapper/dists/apache-maven-3.9.9-bin/d5e8846b/apache-maven-3.9.9/bin/mvn`.
+- Локально доступны: `org.postgresql:postgresql` (до 42.7.13), `org.jboss.logging:jboss-logging`, `jakarta.transaction:jakarta.transaction-api`.
+
+## База для практики
+
+- Локальный PostgreSQL; исторически URL `jdbc:postgresql://localhost:5433/db_lessons`.
+- Точную версию сервера/порт уточнять только в уроке, где это влияет на эксперимент.
+- Пароли не записывать в Git; локальные секреты — только `.env` / переменные окружения.

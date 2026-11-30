@@ -1,8 +1,8 @@
 # Прогресс программы
 
-**Активный трек: только Hibernate ORM internals.** Все остальные направления в статусе `PARKED` до прямого решения ученика после завершения Hibernate. Агент не должен самостоятельно менять это ограничение.
+**Активный трек: Hibernate Practitioner** (`docs/HIBERNATE_PRACTITIONER_SCOPE.md`). Все остальные направления в статусе `PARKED` до прямого решения ученика после завершения Hibernate. Агент не должен самостоятельно менять это ограничение.
 
-Обозначения: `DONE` — подтверждено практикой/экспериментом и объяснением ученика; `IN_PROGRESS` — изучается; `NOT_STARTED` — не начиналось внутри активного трека; `NOT_ASSESSED` — статус требует диагностики; `PARKED` — не входит в текущую область обучения и не должен запускаться агентом; `DONE_BY_HISTORY` — зачтено по ранее изученной подготовке.
+Обозначения: `DONE` — подтверждено практикой/экспериментом и объяснением ученика; `IN_PROGRESS` — изучается; `NOT_STARTED` — не начиналось внутри активного трека; `SUPERSEDED` — урок остановлен по изменению scope, материал сохранён; `PARKED` — не входит в текущую область обучения и не должен запускаться агентом; `DONE_BY_HISTORY` — зачтено по ранее изученной подготовке.
 
 ## Java Core
 
@@ -48,20 +48,32 @@
 | HikariCP / connection pool | DONE_BY_HISTORY | Не повторять целиком |
 | Spring JDBC `JdbcTemplate` | DONE_BY_HISTORY | Не означает, что Spring ORM изучен |
 
-## Hibernate ORM 7.4.17.Final
+## Hibernate Practitioner — Hibernate ORM 7.4.17.Final
 
-Все темы ниже пока `NOT_STARTED`.
+Политика курса: `docs/HIBERNATE_PRACTITIONER_SCOPE.md`.
 
 | ID | Тема | Статус |
 |---|---|---|
-| H00 | Ориентация и карта архитектуры | NOT_STARTED |
-| H01–H03 | Архитектура, bootstrap, Service Registry | NOT_STARTED |
-| H04–H08 | Mapping, annotations, identifiers, types, naming/schema | NOT_STARTED |
-| H09–H14 | Session, Persistence Context, lifecycle, CRUD, hydration, insert | NOT_STARTED |
-| H15–H20 | Dirty checking, flush, update/delete, locking, transactions | NOT_STARTED |
-| H21–H24 | Associations, cascade, lazy loading, fetching | NOT_STARTED |
-| H25–H28 | HQL/JPQL, Criteria/native, batching, caching | NOT_STARTED |
-| H29–H36 | Model extensions, events, enhancement, diagnostics, capstone | NOT_STARTED |
+| P00 | Короткая ориентация | DONE | Зачтён по H00 (2026-11-29) |
+| P01 | Entity mapping и идентификаторы | IN_PROGRESS | Начат 2026-11-29; ждём самостоятельную сущность |
+| P02 | Жизненный цикл Entity и Persistence Context | NOT_STARTED |
+| P03 | Dirty checking, snapshots, flush | NOT_STARTED |
+| P04 | Связи между сущностями | NOT_STARTED |
+| P05 | Fetching и загрузка связей | NOT_STARTED |
+| P06 | Запросы | NOT_STARTED |
+| P07 | Транзакции | NOT_STARTED |
+| P08 | Кэширование | NOT_STARTED |
+| P09 | Конкурентный доступ и блокировки | NOT_STARTED |
+| P10 | Производительность и типичные проблемы production | NOT_STARTED |
+| P11 | Мини-Hibernate | NOT_STARTED |
+
+### История прежнего Hibernate internals track
+
+| ID | Тема | Статус |
+|---|---|---|
+| H00 | Ориентация и карта архитектуры | DONE | Закрыт 2026-11-29; зачтён как P00 |
+| H01 | Архитектура и bootstrap (подробный source trace) | SUPERSEDED | Остановлен 2026-11-29 по `/reframe-hibernate`; материал сохранён в `lessons/H01-architecture-bootstrap.md` |
+| H02–H36 | Прежняя карта internals | SUPERSEDED | Заменена программой P00–P11 |
 | JPA-1 | Jakarta Persistence 3.2 | PARKED | Изучать стандарт только внутри Hibernate-уроков; отдельный курс не запускать |
 
 ## Backend ecosystem и production
@@ -78,4 +90,4 @@
 
 ## Правило
 
-Не менять `PARKED` на активный статус без прямого решения ученика. Не менять `NOT_ASSESSED` на `DONE` без диагностики/практики. Не менять `NOT_STARTED` на `DONE` после одного объяснения. После завершения Hibernate остановиться и спросить ученика, что изучать дальше.
+Не менять `PARKED` на активный статус без прямого решения ученика. Не менять `NOT_STARTED` на `DONE` после одного объяснения. Не менять `SUPERSEDED` обратно на активный без решения ученика. После завершения P11 остановиться и спросить ученика, что изучать дальше.
