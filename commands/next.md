@@ -1,7 +1,7 @@
 # /next
 
 - Проверь `state/CURRENT.md` и `state/HANDOFF.md`.
-- Перейди только к следующему незавершённому уроку внутри Hibernate track, ориентируясь на `docs/COURSE_ROADMAP.md` и `state/PROGRESS.md`.
+- Перейди только к следующему незавершённому уроку внутри Hibernate Practitioner track, ориентируясь на `docs/HIBERNATE_PRACTITIONER_SCOPE.md` (P00–P11) и `state/PROGRESS.md`.
 - Не запускай отдельный JPA, Java Core, JVM, Spring или любой другой модуль.
 - Если активный урок `IN_PROGRESS`, продолжи с поля «Следующее конкретное действие», не начинай новую тему.
 - Если последний урок Hibernate завершён, не выбирай следующий курс: зафиксируй завершение, остановись и спроси ученика, что он хочет изучать дальше.

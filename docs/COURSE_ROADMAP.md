@@ -1,6 +1,6 @@
 # Долгосрочная дорожная карта: Java → JVM → Backend Engineering
 
-Эта карта описывает возможные будущие направления проекта, но **не является разрешением проходить их автоматически**. По прямому решению ученика текущий активный трек — только Hibernate ORM internals (этап 5, H00–H36). Все остальные разделы приостановлены. Не проводить J00 и не начинать никакие другие модули, пока ученик сам не назовёт следующее направление после завершения Hibernate.
+Эта карта описывает возможные будущие направления проекта, но **не является разрешением проходить их автоматически**. По прямому решению ученика текущий активный трек — **Hibernate Practitioner** (этап 5, P00–P11). Обязательная политика содержания и метода — `docs/HIBERNATE_PRACTITIONER_SCOPE.md`; она имеет приоритет над этим разделом. Все остальные разделы приостановлены. Не проводить J00 и не начинать никакие другие модули, пока ученик сам не назовёт следующее направление после завершения Hibernate.
 
 Если для понимания конкретного Hibernate-механизма нужен фрагмент Java/JVM/JDBC/SQL, объяснить его локально внутри соответствующего H-урока, не переводя статус будущего модуля в активный.
 
@@ -55,19 +55,35 @@
 
 ## Этап 5. Persistence и Hibernate — ЕДИНСТВЕННЫЙ АКТИВНЫЙ ЭТАП
 
+**Активный трек: Hibernate Practitioner.** Обязательная политика содержания и метода — `docs/HIBERNATE_PRACTITIONER_SCOPE.md`. Она имеет приоритет над этим разделом в части содержания и метода обучения. При каждом `/start` агент обязан перечитать её.
+
+Это курс разработчика, который **использует** Hibernate, а не разработчика Hibernate ORM. Внутренние механизмы изучаются только настолько, насколько они объясняют наблюдаемое поведение приложения.
+
 Предпосылки SQL, PostgreSQL, JDBC, transaction/MVCC, HikariCP и `JdbcTemplate` уже отмечены как изученные. Углубляться в них только по необходимости.
 
-- **DB-1 — Data access boundary.** Предпосылка уже зачтена по истории (`DONE_BY_HISTORY`): JDBC как нижний контракт, transaction boundary и connection ownership. Не запускать отдельный DB-1 урок; освежать нужные детали по ходу H-уроков.
-- **H00–H03 — Архитектура Hibernate и bootstrap.** ORM/JPA/Hibernate, boot/runtime, Metadata и Service Registry.
-- **H04–H08 — Mapping.** Metadata model, annotation binding, identifiers, type system, naming/schema.
-- **H09–H14 — Session и загрузка/создание.** SessionFactory, Session, persistence context, entity lifecycle, CRUD, hydration, insert.
-- **H15–H20 — Изменения и транзакции.** Dirty checking, flush, update/delete, optimistic/pessimistic locking, JDBC coordination.
-- **H21–H24 — Ассоциации и fetching.** Relationships, cascade, orphan removal, lazy loading, proxies, N+1 и fetch strategies.
-- **H25–H28 — Запросы и производительность.** HQL/JPQL, Criteria, native SQL, batching, caching.
-- **H29–H36 — Модель и расширения.** Embeddables, inheritance, events, bytecode enhancement, advanced APIs, diagnostics, capstone source trace.
-- **Jakarta Persistence 3.2** изучается внутри H-уроков по мере необходимости, чтобы отличать стандартный контракт от Hibernate-specific API. Отдельный JPA-1 курс в текущем scope не запускается.
+- **P00 — Короткая ориентация.** ORM vs JDBC, JPA vs Hibernate, `SessionFactory` vs `Session`, общая схема работы. Зачитывается по H00, отдельно не повторяется.
+- **P01 — Entity mapping и идентификаторы.** `@Entity`, `@Table`, `@Id`, `@GeneratedValue` (IDENTITY/SEQUENCE/TABLE/AUTO), `@SequenceGenerator`, `@Column`, `@Transient`, `@Enumerated`, nullable/unique/length/precision, даты, UUID, enum, `@Embeddable`/`@Embedded`/`@AttributeOverride`, `AttributeConverter`.
+- **P02 — Жизненный цикл Entity и Persistence Context.** transient/managed/detached/removed, `persist`/`find`/`getReference`/`merge`/`remove`/`detach`/`clear`/`refresh`, identity map, L1 cache и его границы.
+- **P03 — Dirty checking, snapshots, flush.** как замечаются изменения, когда выполняется UPDATE, `flush()` vs `commit()`, AUTO/COMMIT flush mode, auto-flush перед запросом, `clear()`/`refresh()`.
+- **P04 — Связи между сущностями.** `@ManyToOne`/`@OneToMany`/`@OneToOne`/`@ManyToMany`, owning side, `mappedBy`, `@JoinColumn`, join table, bidirectional, cascade vs `orphanRemoval`, синхронизация сторон, ошибки FK/transient references.
+- **P05 — Fetching и загрузка связей.** LAZY/EAGER, proxy и lazy initialization, N+1, `JOIN FETCH`, `@EntityGraph`, `@Fetch`, `@BatchSize`, ограничения fetch join с коллекциями и пагинацией.
+- **P06 — Запросы.** JPQL/HQL vs SQL, параметры, joins, fetch joins, агрегаты, DTO/interface/constructor projections, native SQL, pagination/sorting, Criteria обзорно.
+- **P07 — Транзакции.** Границы транзакции и единицы работы, `begin`/`commit`/`rollback`, связь с JDBC transaction, flush при commit, поведение при rollback, propagation/isolation, `@Transactional` (Spring vs Jakarta).
+- **P08 — Кэширование.** L1 = Persistence Context, L2 cache, query cache, включение/отключение, concurrency strategies, инвалидация, риски устаревших данных.
+- **P09 — Конкурентный доступ и блокировки.** `@Version`, lost update, stale state, pessimistic read/write locks, lock modes, связь с isolation level и блокировками PostgreSQL.
+- **P10 — Производительность и типичные проблемы production.** JDBC batching, влияние IDENTITY/SEQUENCE на batching, bulk update/delete, read-only и projections, N+1, лишние SELECT/UPDATE, LazyInitializationException, MultipleBagFetchException, constraint violations, SQL logging и bind parameters.
+- **P11 — Мини-Hibernate.** Учебная мини-ORM на Java 21 + JDBC + PostgreSQL: аннотации через reflection, ResultSet → object, identity map, `find`/`persist`, snapshots и dirty checking, flush с INSERT/UPDATE, простая транзакционная граница, ограниченный пример связи.
 
-Для этого модуля закреплены Hibernate ORM `7.4.17.Final` и Jakarta Persistence `3.2`. Внутренности проверять только по релизным исходникам, не по `main`.
+Для этого модуля закреплены Hibernate ORM `7.4.17.Final` и Jakarta Persistence `3.2`. Source trace — только по конкретному практическому вопросу и в минимальном объёме.
+
+### Исключено из активного курса
+
+Не изучаем отдельными темами: внутренний bootstrap и полную цепочку ServiceRegistry, построчный разбор `MetadataBuildingProcess`/`SessionFactoryImpl`/`SessionImpl`, внутренние SPI/event engine/integrators, устройство логгера, bytecode enhancement internals, SQL AST internals, разработку расширений Hibernate. Если что-то из этого понадобится для реальной проблемы — объяснить ровно нужный фрагмент и вернуться к программе.
+
+### История
+
+- **H00** — краткая ориентация, `DONE` (зачтена как P00).
+- **H01** — подробный bootstrap/source trace, `SUPERSEDED` по `/reframe-hibernate`; материал сохранён в `lessons/H01-architecture-bootstrap.md` как справочный.
 
 ## Этап 6. Spring и backend web
 
@@ -105,9 +121,9 @@
 
 ## Порядок и адаптация текущего этапа
 
-1. Сейчас начать с H00 и проходить только Hibernate track последовательно.
+1. Сейчас начать с P01 и проходить только Hibernate Practitioner track последовательно по `docs/HIBERNATE_PRACTITIONER_SCOPE.md`.
 2. PostgreSQL/JDBC и транзакционные предпосылки считать ранее изученными; освежать только нужные фрагменты.
 3. Java/JVM prerequisites объяснять точечно внутри Hibernate-уроков, без отдельной диагностики или курса.
 4. Не подключать Spring, Spring Data и Repository abstraction.
-5. Для каждого внутреннего механизма фиксировать точную версию, документацию, исходники и воспроизводимый эксперимент.
-6. После H36/capstone остановиться и дождаться, какое направление ученик выберет дальше.
+5. Внутренние механизмы объяснять только на уровне, нужном для предсказания поведения приложения; source trace — по конкретному практическому вопросу.
+6. После P11 остановиться и дождаться, какое направление ученик выберет дальше.
